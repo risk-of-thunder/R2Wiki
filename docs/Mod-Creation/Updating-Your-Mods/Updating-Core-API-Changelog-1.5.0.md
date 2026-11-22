@@ -33,29 +33,49 @@ RoR2BepInExPack.RoR2BepInExPack.LoadJunkContent();
 
 Vanilla Projectiles have moved their `ProjectileController.GhostPrefab` direct reference to an address instead in `ProjectileController.GhostPrefabAddress`.
 
-If you were loading a vanilla projectile such as
-```cs
-GameObject projectile = Addressables.LoadAssetAsync<GameObject>("path/to/projectile").WaitForCompletion();
-ProjectileController projectileController = projectile.GetComponent<ProjectileController>();
-GameObject ghostPrefab = projectileController.ghostPrefab;
-//do modify ghost prefab
-//plug it into our projectile 
-```
-That ghost prefab is going to be null.  
-You can change it to
-```cs
-GameObject ghostPrefab = projectileController.ghostPrefabAddress.LoadAssetAsync().WaitForCompletion();
-```
+#### Using Ghost Directly
+- If you were simply using the ghost prefab wholesale, you simply change
+	```cs
+	myProjectileController.ghostPrefab = loadedProjectile.ghostPrefab
+	```
 
-If you were simply using the ghost prefab wholesale, you simply change
-```cs
-myProjectileController.ghostPrefab = loadedProjectile.ghostPrefab
-```
+- to
+	```cs
+	myProjectileController.ghostPrefabAddress = loadedProjectile.ghostPrefabAddress
+	```
 
-to
-```cs
-myProjectileController.ghostPrefabAddress = loadedProjectile.ghostPrefabAddress
-```
+#### Cloning vanilla projectile and setting a new ghost
+- If you were cloning a vanilla projectile for yours, but changing its ghost to something else like this
+	```cs
+	GameObject clonedProjectile = //projectile cloned from vanilla;
+	ProjectileController clonedProjectileController = clonedProjectile.GetComponent<ProjectileController>();
+	//modify cloned projectile
+	clonedProjectileController.ghostPrefab = myNewProjectileGhost;
+	```
+	Since the cloned projectile has a `ghostPrefabAddress` as well, it will take precedent over you setting the `.ghostPrefab`  
+- A quick solution is to invalidate the address so it falls back to your `.ghostPrefab`, like so
+	```cs
+	//modify cloned projectile
+	clonedProjectileController.ghostPrefab = myNewProjectileGhost;
+	clonedProjectileController.ghostPrefabAddress = AssetReferenceT<GameObject>(string.Empty);
+	```
+#### Loading a ghost from the projectilecontroller
+- If you were loading a vanilla projectile ghost from its projectile, the ghost prefab is going to be null.  
+	```cs
+	GameObject loadedProjectile = Addressables.LoadAssetAsync<GameObject>("path/to/projectile").WaitForCompletion();
+	ProjectileController loadedProjectileController = loadedProjectile.GetComponent<ProjectileController>();
+	GameObject ghostPrefab = loadedProjectileController.ghostPrefab;
+	//modify ghost prefab
+	//plug it into our projectile
+	```    
+- First of all, you should just load from addressables directly. you can just guess and autocomplete and it'll work
+	```cs
+	GameObject ghostPrefab = Addressables.LoadAssetAsync<GameObject>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Commando.FMJRampingGhost_prefab).WaitForCompletion();
+	```
+- but you can change it to
+	```cs
+	GameObject ghostPrefab = loadedProjectileController.ghostPrefabAddress.LoadAssetAsync().WaitForCompletion();
+	```
 
 ## ItemTag shift
 
