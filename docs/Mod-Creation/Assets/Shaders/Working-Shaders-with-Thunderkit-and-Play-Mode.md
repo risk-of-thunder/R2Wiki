@@ -35,7 +35,7 @@ public class ReplaceShaders : MonoBehaviour
 
     private void SwapShaders() 
     {
-        Renderer[] components = Resources.FindObjectsOfTypeAll<Renderer>();
+        Renderer[] components = FindObjectsOfType<Renderer>(true);
 
         foreach(var renderer in components)
         {
