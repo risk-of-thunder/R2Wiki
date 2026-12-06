@@ -27,7 +27,7 @@ namespace CustomSkillsTutorial
         "com.MyName.IHerebyGrantPermissionToDeprecateMyModFromThunderstoreBecauseIHaveNotChangedTheName",
         "IHerebyGrantPermissionToDeprecateMyModFromThunderstoreBecauseIHaveNotChangedTheName",
         "1.0.0")]
-    public class CustomSkillTutorial : BaseUnityPlugin
+    public class CustomSkillsTutorialPlugin : BaseUnityPlugin
     {
         public void Awake()
         {
