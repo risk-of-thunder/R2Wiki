@@ -1,4 +1,4 @@
-# Core API Changelog 1.3.7 - Seekers of the Storm 2.0 Phase 2
+* # Core API Changelog 1.3.7 - Seekers of the Storm 2.0 Phase 2
 
 ## Disclaimer
 Modders who recieved the 1.3.7 Beta are not affiliated with Gearbox. Said modders are not responsible nor liable for these changes or any frustration.
